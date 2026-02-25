@@ -1,0 +1,2096 @@
+<html lang="en">
+	<head>
+		<title>Yuka | First-Person Shooter</title>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+		<style>
+		
+	  	#joy_container {
+				width:10vw;
+				height:10vh;
+				position: absolute;
+      	 }
+			#crosshairs {
+				position: absolute;
+				height: 100%;
+				width: 100%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+			#gameover{
+				background:transparent;
+				position: absolute;
+				display: block;
+				align-items: center;
+				justify-content: center;
+				top:30vh;
+				font-size: 1.8em;
+				color: hsl(197, 89%, 51%);
+				text-align: center;
+				line-height: 1em;
+				width: 100%;
+				height:20%;
+			}
+			#vawe{
+				background:transparent;
+				position: absolute;
+				display: block;
+				align-items: center;
+				justify-content: center;
+				top:30vh;
+				font-size: 1.8em;
+				color: hsl(197, 89%, 51%);
+				text-align: center;
+				line-height: 1em;
+				width: 100%;
+				height:20%;
+			}
+			
+			#gameover.hidden{
+				display: none;
+			}
+			#vawe.hidden{
+				display:none;
+			}
+			#crosshairs.hidden {
+				display: none;
+			}
+			#crosshairs>div {
+				width: 10px;
+				height: 10px;
+				border-radius: 66px;
+				border: 2px solid #992129;
+				opacity: 0.5;
+			}
+			#hit {
+				position: absolute;
+				top: 0;
+				left: 48%;
+			}
+			#hit.hidden {
+				display: none;
+			}
+			#hit>div {
+				padding: 16px;
+			}
+			#airsupportBtn{
+				background: url('assets/model/artillery_icon.jpg') no-repeat;
+				position:absolute;
+				bottom: 0;
+				left: 15vw;
+				width: 13vw;
+				height: 13vw;
+				background-size: 100% 100%;
+			}
+			#sniperBtn{
+				background: url('assets/model/btnSniper.png') no-repeat;
+				position:absolute;
+				bottom: 30vw;
+				left: 1vw;
+				width: 13vw;
+				height: 13vw;
+				background-size: 100% 100%;
+			}
+			#mgBtn{
+				background: url('assets/model/btnMG.png') no-repeat;
+				position:absolute;
+				bottom: 15vw;
+				left: 1vw;
+				width: 13vw;
+				height: 13vw;
+				background-size: 100% 100%;
+			}
+			#garandBtn{
+				background: url('assets/model/btnGarand.png') no-repeat;
+				position:absolute;
+				bottom: 0;
+				left: 1vw;
+				width: 13vw;
+				height: 13vw;
+				background-size: 100% 100%;
+			}
+			
+			
+			#artillery{
+				background: url('assets/model/artillery_icon.jpg') no-repeat;
+				width: 3vh;
+				height: 3vh;
+				background-size: 100% 100%;
+			}
+			
+			#zoomBtn{
+				background: url('assets/model/zoom.png') no-repeat;
+				position:absolute;
+				bottom: 26vw;
+				right: 1vw;
+				width: 13vw;
+				height: 13vw;
+				background-size: 100% 100%;
+			}
+			#shootBtn{
+				background: url('assets/model/shoot.png') no-repeat;
+				position:absolute;
+				bottom: 0vw;
+				right: 1vw;
+				width: 25vw;
+				height: 25vw;
+				background-size: 100% 100%;
+			}
+			#health_icon{
+				background: url('assets/model/health_icon.png') no-repeat;
+				width: 3vh;
+				height: 3vh;
+				background-size: 100% 100%;
+			}
+			#ammo_icon{
+				background: url('assets/model/ammo_icon.jpg') no-repeat;
+				width: 3vh;
+				height: 3vh;
+				background-size: 100% 100%;
+			}
+			#start_btn {
+				position: absolute;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 1.2em;
+				color: hsl(197, 89%, 51%);
+				text-align: center;
+				line-height: 2em;
+				width: 80%;
+				left:10%;
+				bottom: 0;
+				background: transparent; 
+				border: 2px solid hsl(197, 89%, 51%);
+			}
+			#start_btn.hidden{
+				display:none;
+			}
+			
+			#tutorial_mob{
+				background: #000000;
+				position: absolute;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 1.2em;
+				color: #ffffff;
+				text-align: center;
+				line-height: 1em;
+				width: 100%;
+				height:100%;
+			
+			}
+			#tutorial_mob.hidden{
+				display:none;
+			}
+			#tutorial_icon{
+				background: url('assets/model/soldier.png') no-repeat;
+				display: block;
+				position:absolute;
+				width:110px;
+				height:142px;
+				top:5vh;
+				
+			}
+			#title_tut{
+				background:transparent;
+				position: absolute;
+				display: block;
+				align-items: center;
+				justify-content: center;
+				top:30vh;
+				font-size: 1.8em;
+				color: hsl(197, 89%, 51%);
+				text-align: center;
+				line-height: 1em;
+				width: 100%;
+				height:20%;
+			}
+			#tutorial_desktop{
+				background: #000000;
+				position: absolute;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 1.2em;
+				color: #ffffff;
+				text-align: center;
+				line-height: 1em;
+				width: 100%;
+				height:100%;
+			}
+			#tutorial_desktop.hidden{
+				display:none;
+			}
+			#hud {
+				position: absolute;
+				top: 0;
+				left:25%;
+				width:50%;
+				height:auto;
+				}
+			#hud>div {
+				padding: 2vw;
+				background-color: #282828;
+				opacity: 0.7;
+			}
+			#hud>div>span {
+				display: inline-block;
+			}
+			#shop {
+				position: absolute;
+				bottom: 0;
+				left:10%;
+				top:60%;
+				width:80%;
+				height:60%;
+				font-size: 1em;
+				list-style-type:none;
+			}
+			#shop>div {
+				padding: 2vw;
+				background-color: #282828;
+				opacity: 0.7;
+			}
+		
+			#shop>div>span {
+				vertical-align: middle;
+				display: inline-block;	
+			}
+			
+			#roundsLeft {
+				font-size: 1.2em;
+				font-weight: bold;
+			}
+		
+			#ammo {
+				font-size: 1.2em;
+				opacity: 0.5;
+			}
+			#health {
+				font-size: 1.2em;
+				opacity: 0.5;
+				align-items: right;
+			}
+			#pause {
+				position: fixed;
+				height: 100%;
+				width: 100%;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				background-color: rgba(0,0,0,0.7);
+				color: #ffffff;
+				font-size: 40;
+				z-index: 999;
+			}
+
+			#pause.hidden {
+				display: none;
+			}
+		
+			#enemies {
+				font-size: 20px;
+				opacity: 0.5;
+				width: 30vw;
+				position: absolute;
+				height: 100%;
+				width: 100%;
+				align-items: center;
+				justify-content: right;
+				text-align: right;
+			}
+			
+			.ui-container {
+				font-size: 1em;
+				color: #ffffff;
+				text-align: center;
+				line-height: 1.5vh;
+			}
+			.shop-container {
+				font-size: 2em;
+				color: #ffffff;
+				text-align: center;
+				line-height: 2vh;
+			}
+			#mgImg{
+				background: url('assets/model/btnMG.png') no-repeat;
+				width: 5vw;
+				height: 5vw;
+				background-size: 100% 100%;
+			}
+			#mgPrice{
+				background: url('assets/model/btnMG.png') no-repeat;
+				width: 3vw;
+				height: 3vw;
+				background-size: 100% 100%;
+			}
+			#mgTotal{
+				width: 3vw;
+				height: 3vw;
+				background-size: 100% 100%;
+			}
+			#sniperImg{
+				background: url('assets/model/btnSniper.png') no-repeat;
+				width: 5vw;
+				height: 5vw;
+				background-size: 100% 100%;
+			}
+			#sniperPrice{
+				width: 3vw;
+				height: 3vw;
+				background-size: 100% 100%;
+				-webkit-user-select: none; /* Safari */        
+				-moz-user-select: none; /* Firefox */
+				-ms-user-select: none; /* IE10+/Edge */
+				user-select: none; /* Standard */
+			}
+			#sniperTotal{
+				width: 3vw;
+				height: 3vw;
+				background-size: 100% 100%;
+				-webkit-user-select: none; /* Safari */        
+				-moz-user-select: none; /* Firefox */
+				-ms-user-select: none; /* IE10+/Edge */
+				user-select: none; /* Standard */
+			}
+			#artilleryImg{
+				background: url('assets/model/artillery_icon.jpg') no-repeat;
+				width: 5vw;
+				height: 5vw;
+				background-size: 100% 100%;
+			}
+			#artilleryPrice{
+				width: 3vw;
+				height: 3vw;
+				background-size: 100% 100%;
+				-webkit-user-select: none; /* Safari */        
+				-moz-user-select: none; /* Firefox */
+				-ms-user-select: none; /* IE10+/Edge */
+				user-select: none; /* Standard */
+			}
+			#artilleryTotal{
+				width: 3vw;
+				height: 3vw;
+				background-size: 100% 100%;
+				-webkit-user-select: none; /* Safari */        
+				-moz-user-select: none; /* Firefox */
+				-ms-user-select: none; /* IE10+/Edge */
+				user-select: none; /* Standard */
+			}
+			
+			#garandImg{
+				background: url('assets/model/btnGarand.png') no-repeat;
+				width: 5vw;
+				height: 5vw;
+				background-size: 100% 100%;
+				
+			}
+			#garandPrice{
+				width: 3vw;
+				height: 3vw;
+				background-size: 100% 100%;
+				-webkit-user-select: none; /* Safari */        
+				-moz-user-select: none; /* Firefox */
+				-ms-user-select: none; /* IE10+/Edge */
+				user-select: none; /* Standard */
+			}
+			#garandTotal{
+				width: 3vw;
+				height: 3vw;
+				background-size: 100% 100%;
+				-webkit-user-select: none; /* Safari */        
+				-moz-user-select: none; /* Firefox */
+				-ms-user-select: none; /* IE10+/Edge */
+				user-select: none; /* Standard */
+			}
+			#healthImg{
+				background: url('assets/model/health_icon.png') no-repeat;
+				width: 3vw;
+				height: 3vw;
+				background-size: 100% 100%;
+				
+			}
+			#healthPrice{
+				width: 3vw;
+				height: 3vw;
+				background-size: 100% 100%;
+				-webkit-user-select: none; /* Safari */        
+				-moz-user-select: none; /* Firefox */
+				-ms-user-select: none; /* IE10+/Edge */
+				user-select: none; /* Standard */
+			}
+			#healthTotal{
+				width: 3vw;
+				height: 3vw;
+				background-size: 100% 100%;
+				-webkit-user-select: none; /* Safari */        
+				-moz-user-select: none; /* Firefox */
+				-ms-user-select: none; /* IE10+/Edge */
+				user-select: none; /* Standard */
+			}
+			#coinsImg{
+				background: url('assets/model/coins-icon.png') no-repeat;
+				background-size: 100% 100%;
+			}
+			#coinsShop{
+				width: 3vw;
+				height: 3vw;
+				background-size: 100% 100%;
+				-webkit-user-select: none; /* Safari */        
+				-moz-user-select: none; /* Firefox */
+				-ms-user-select: none; /* IE10+/Edge */
+				user-select: none; /* Standard */
+			}
+			
+			/* Loading screen styles */
+			#loading-screen {
+				position: absolute;
+				width: 100%;
+				height: 100%;
+				background: #000;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				z-index: 9999;
+			}
+			#loading-screen.fade-out {
+				opacity: 0;
+				transition: opacity 0.5s;
+			}
+			.spinner {
+				width: 50px;
+				height: 40px;
+				text-align: center;
+				font-size: 10px;
+			}
+			.spinner > div {
+				background-color: hsl(197, 89%, 51%);
+				height: 100%;
+				width: 6px;
+				display: inline-block;
+				-webkit-animation: stretchdelay 1.2s infinite ease-in-out;
+				animation: stretchdelay 1.2s infinite ease-in-out;
+			}
+			.spinner .rect2 {
+				-webkit-animation-delay: -1.1s;
+				animation-delay: -1.1s;
+			}
+			.spinner .rect3 {
+				-webkit-animation-delay: -1.0s;
+				animation-delay: -1.0s;
+			}
+			.spinner .rect4 {
+				-webkit-animation-delay: -0.9s;
+				animation-delay: -0.9s;
+			}
+			.spinner .rect5 {
+				-webkit-animation-delay: -0.8s;
+				animation-delay: -0.8s;
+			}
+			@-webkit-keyframes stretchdelay {
+				0%, 40%, 100% { -webkit-transform: scaleY(0.4); }  
+				20% { -webkit-transform: scaleY(1.0); }
+			}
+			@keyframes stretchdelay {
+				0%, 40%, 100% { transform: scaleY(0.4); }  
+				20% { transform: scaleY(1.0); }
+			}
+		</style>
+	</head>
+<body>
+
+	<section id="loading-screen">
+		<div class="spinner">
+			<div class="rect1"></div>
+			<div class="rect2"></div>
+			<div class="rect3"></div>
+			<div class="rect4"></div>
+			<div class="rect5"></div>
+		</div>
+	</section>
+	<section>
+			<div id="gameover" class="hidden">GAME OVER</div>
+	</section>
+	
+	<section>
+		<div id="vawe" class="hidden"></div>
+	</section>
+	
+	<section id="crosshairs" class="hidden">
+		<div></div>
+	</section>
+
+	
+	<section id="hud" class="ui-container">
+		<div>
+			<span id="ammo_icon"></span>
+			<span id="roundsLeft"></span>
+			<span>|</span>
+			<span id="ammo"></span>
+			<span id="health_icon"></span>
+			<span id="healthLeft">100</span>
+			<span id='artillery'></span>
+			<span id='artilleryTxt'>0</span>
+		<div>
+	</section>
+	
+	<section id="shop" class="shop-container">
+		<div>
+			
+			
+				<span id="mgImg" class="mgImg"></span>
+				<span>|</span>
+				<span>50 COINS</span>
+				<span>|</span>
+				<span id="mgTotal">0/0</span>
+			<br>
+				<span id="garandImg" class="mgImg"></span>
+				<span>|</span>
+				<span>25 COINS</span>
+				<span>|</span>
+				<span id="garandTotal">0/0</span>
+				
+		<br>
+				<span id="sniperImg" class="mgImg"></span>
+				<span>|</span>
+				<span>75 COINS</span>
+				<span>|</span>
+				<span id="sniperTotal">0/0</span>
+		<br>
+				<span id="artilleryImg" class="mgImg"></span>
+				<span>|</span>
+				<span>50 COINS</span>
+				<span>|</span>
+				<span id="artilleryTotal">0/0</span>
+		<br>
+				<span id="healthImg" class="mgImg"></span>
+				<span>|</span>
+				<span>10 COINS</span>
+				<span>|</span>
+				<span id="healthTotal">0/0</span>
+		<br>
+				<span id="coinsImg"></span>
+				<span>|</span>
+				<span>COINS:</span>
+				<span>|</span>
+				<span id="coinsShop">0</span>
+			
+		
+		<div>
+	</section>
+	
+	<section>
+			<div id="joy_container"></div>
+	</section>
+	<section>
+		<div id="sniperBtn"></div>
+	</section>
+	<section>
+		<div id="airsupportBtn"> -- </div>
+	</section>
+	<section>
+		<div id="mgBtn"></div>
+	</section>
+	<section>
+		<div id="garandBtn"></div>
+	</section>
+	<section>
+		<div id="zoomBtn"></div>
+	</section>
+	<section>
+		<div id="shootBtn"></div>
+	</section>
+	
+	<section>
+		<div id="tutorial_mob" >
+			<section id="tutorial_icon" ></section>
+			<br>
+			<section id="title_tut">SOLDIER OF MISFORTUNE</section>
+			<br>
+			<br>
+			<br>
+			TAP AND HOLD TO AIM.
+			<br>
+			LEFT SIDE BUTTONS
+			<br>
+			TO SWITCH WEAPON.
+			<br>
+			RIGHT SIDE
+			<br>
+			ZOOM AND SHOOT.
+		</div>
+	</section>
+	<section>
+		<div id="tutorial_desktop" >
+			<section id="tutorial_icon" ></section>
+			<br>
+			<section id="title_tut">SOLDIER OF MISFORTUNE</section>
+			<br>
+			<br>
+			<br>
+			USE MOUSE TO AIM.
+			<br>
+			LEFT MOUSE TO SHOOT
+			<br>
+			RIGHT MOUSE TO ZOOM
+			<br>
+			1,2,3 TO SWITCH WEAPONS</div>
+	</section>
+	<section>
+		<p>
+		<div id="start_btn" class= "button">START</div>
+	</p>
+	</section>
+	<section id="pause">
+      <p>
+        PAUSED
+      </p>
+    </section>
+
+	<script type="text/javascript" src="index.js"></script>
+	<script type="module">
+		if(window.requestIdleCallback)window.requestIdleCallback = window.requestAnimationFrame;
+		import * as YUKA from './src/yuka.module.js';
+		import * as THREE from './src/three.module.js';
+		import { GLTFLoader } from './src/GLTFLoader.module.js';
+		import {SceneUtils} from "./src/SceneUtils.js";
+		import { FirstPersonControls } from './src/FirstPersonControls.js';
+		import { Player } from './src/Player.js';
+		import { Enemy } from './src/Enemy.js';
+		import { Collectible } from "./src/Collectible.js";
+		import { Ground } from './src/Ground.js';
+		import {House}from'./src/House.js';
+		import {BufferGeometryUtils}from'./src/BufferGeometryUtils.js';
+		import world from './src/World.js';
+		import VirtualStick from './src/VirtualStick.js';
+		let camera, scene, renderer, mixer;
+		let entityManager, time, controls;
+		let enemiesCount = 7;
+		let artillerySound = null;
+		let shot = null;
+		let shotMG = null;
+		let shotSniper = null;
+		let reload = null;
+		let weaponMesh;
+		let building;
+		let loader = null;
+		let collectibles = [];
+		let player = null;
+		let playerRef = null;
+		let loadingScreen = null;
+		let bcgdMusic = null;
+		let addingEnemies = false;
+		let airSupportBullets = 1;
+		let options = {
+    	'container': document.body, // The element to hook onto(any html element)
+    	'left':0, // Touch Capture Area left offset as percentage
+    	'top':0, // Touch Capture Area top offset as percentage
+    	'width':100, // Touch Capture Area width as percentage
+    	'height':100, // Touch Capture Area Height as percentage
+    	'track-size':150, // The size of the area to move the button in
+    	'button-size': 80, // The size of the thumbstick
+    	'button-color':'#FFFFFF99', //the background color of the thumbstick
+    	'button-stroke-color':'#FFFFFF', //the stroke color of the thumbstick
+    	'button-stroke-size':2, //thumbstick stroke width
+    	'track-color':'#00000099', //controller track area background color
+    	'track-stroke-color':'#FFFFFF', //controller track area stroke color
+    	'track-stroke-size':2, //controller track area stroke size
+    	'touch-handler': null // (Not required) can be used to attach multiple controllers to the same touch handler
+	}
+		let joystick = null;
+		let start_btn = null;
+		let paused = true;
+		let removed = false;
+		let coins = 1000;
+		const shopContainer = document.getElementById("shop");
+		shopContainer.style.display = "none";
+		//
+		const pauseScreen = document.getElementById("pause");
+		const mgBtnShop = document.getElementById("mgImg");
+		const sniperBtnShop = document.getElementById("sniperImg");
+		const garandBtnShop = document.getElementById("garandImg");
+		const artilleryBtnShop = document.getElementById("artilleryImg");
+		const healthBtnShop = document.getElementById("healthImg");
+
+		const mgTotal= document.getElementById("mgTotal");
+		const sniperTotal = document.getElementById("sniperTotal");
+		const garandTotal = document.getElementById("garandTotal");
+		const artilleryTotal= document.getElementById("artilleryTotal");
+		const healthTotal = document.getElementById("healthTotal");
+
+
+		const coinsShop = document.getElementById("coinsImg");
+		const artilleryTxt = document.getElementById("artilleryTxt");
+		init();
+			
+		
+		function init() {
+			
+			artilleryTxt.innerText = ''+airSupportBullets;
+			if(isMobileDevice()){
+				document.getElementById("tutorial_desktop").classList.add("hidden");
+				pauseScreen.classList.add("hidden");
+
+			}else{
+				document.getElementById("tutorial_mob").classList.add("hidden");
+				pauseScreen.classList.add("hidden");
+
+			}
+				const loadingManager = new THREE.LoadingManager( () => {
+					if(!removed){
+					loadingScreen = document.getElementById( 'loading-screen' );
+					loadingScreen.classList.add( 'fade-out' );
+					loadingScreen.addEventListener( 'transitionend', onTransitionEnd );
+				}
+				//	animate();
+			} );
+			//window.alert("isMobile"+ isMobileDevice());
+			
+			if(!isMobileDevice()){	
+				document.getElementById("zoomBtn").style.display = 'none';
+				document.getElementById("shootBtn").style.display = "none";
+				document.getElementById("garandBtn").style.display = "none";
+				document.getElementById("sniperBtn").style.display = "none";
+				document.getElementById("airsupportBtn").style.display = "none";
+				document.getElementById("mgBtn").style.display = "none";
+				document.addEventListener("keydown",onKeyDown);
+				document.exitPointerLock = document.exitPointerLock    ||
+                               document.mozExitPointerLock;
+			}
+			else{
+				const mgBtn = document.getElementById('mgBtn');
+				const sniperBtn = document.getElementById('sniperBtn');
+				const garandBtn = document.getElementById('garandBtn');
+				const airsupportBtn = document.getElementById('airsupportBtn');
+				mgBtn.addEventListener('touchstart', changeWeapon);
+				sniperBtn.addEventListener('touchstart', changeWeapon);
+				garandBtn.addEventListener('touchstart', changeWeapon);
+				airsupportBtn.addEventListener('touchstart', initAirsupport);
+			}
+			camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 300 );
+			camera.matrixAutoUpdate = false;
+
+			scene = new THREE.Scene();
+			//skybox
+	  
+				//let directions  = ["px.png","nx.png",  "py.png", "ny.png", "pz.png", "nz.png"];
+				
+				
+				
+				
+				//scene.add( skyBox );
+			//
+			/*scene.background = new THREE.CubeTextureLoader()
+			.setPath( 'skybox/nightsky_' )
+			.load(directions);*/
+		  	scene.fog = new THREE.Fog( 0x344554, 25, 230);
+				//camera.position.set(0, 0, 0);
+				
+				const hemiLight = new THREE.HemisphereLight( 0xffffff, 0xffffff, 0.6 );
+				hemiLight.position.set( 0, 24, 0 );
+				hemiLight.matrixAutoUpdate = false;
+				hemiLight.updateMatrix();
+				scene.add( hemiLight );
+
+			 	const dirLight = new THREE.DirectionalLight( 0xffffff, 2 );
+				dirLight.position.set( 4, 5, 15 );
+				dirLight.matrixAutoUpdate = false;
+				dirLight.updateMatrix();
+				dirLight.castShadow = true;
+				dirLight.shadow.camera.top = 100;
+				dirLight.shadow.camera.bottom = - 100;
+				dirLight.shadow.camera.left = - 100;
+				dirLight.shadow.camera.right = 100;
+				dirLight.shadow.camera.near = 0.1;
+				dirLight.shadow.camera.far = 10000;
+				dirLight.shadow.mapSize.x = 2048;
+				dirLight.shadow.mapSize.y = 2048;
+				scene.add( dirLight );
+
+			/*var helper = new THREE.CameraHelper( dirLight.shadow.camera );
+			scene.add( helper );*/
+			//
+			loader = new GLTFLoader( loadingManager );
+			const gltfLoader = new GLTFLoader( loadingManager );
+			gltfLoader.load( 'assets/model/building.glb', ( gltf ) => {
+					building = gltf.scene.getObjectByName('Scene');
+					building.position.set(78,0, -60);
+					building.rotateY(190);
+					scene.add(building);
+
+					gltfLoader.load( 'assets/model/weapons.glb', ( gltf ) => {
+						weaponMesh = gltf.scene.getObjectByName( 'Scene' ).children[ 2 ];
+						weaponMesh.geometry.scale( 0.03, 0.03, 0.03);
+						weaponMesh.geometry.rotateX( Math.PI * 2 );
+						weaponMesh.geometry.rotateY( Math.PI * 1.5 );
+						weaponMesh.matrixAutoUpdate = false;
+						player.weapon.setRenderComponent( weaponMesh, sync );
+						player.position.set(0,0,15);
+						scene.add( weaponMesh );
+						weaponMesh.add( shot );
+						weaponMesh.add( reload );
+						mixer = new THREE.AnimationMixer( player.weapon );
+						buildMuzzleEffect( player.weapon, weaponMesh );
+						buildAnimations( player.weapon );
+					} 
+				);
+			// game setup
+
+			entityManager = new YUKA.EntityManager();
+			time = new YUKA.Time();
+
+			
+
+				//
+
+				const audioLoader = new THREE.AudioLoader( loadingManager );
+				const listener = new THREE.AudioListener();
+				camera.add( listener );
+				bcgdMusic = new THREE.Audio( listener );
+				shot = new THREE.Audio( listener );
+				shotMG = new THREE.Audio( listener );
+				shotSniper = new THREE.Audio( listener );
+				reload = new THREE.PositionalAudio( listener );
+				artillerySound = new THREE.PositionalAudio( listener );
+				
+
+				shot.setVolume( 1 );
+				shotMG.setVolume( 1 );
+				shotSniper.setVolume( 1 );
+				reload.setVolume( 0.1 );
+
+				audioLoader.load( 'assets/audio/game_song.mp3', ( buffer ) => { 
+					bcgdMusic.setBuffer( buffer );
+					bcgdMusic.setLoop( true );
+					bcgdMusic.setVolume( 0.5 );
+					bcgdMusic.play();
+				} );
+				audioLoader.load( 'assets/audio/garand_shot.mp3', ( buffer ) => { shot.setBuffer( buffer ) } );
+				audioLoader.load( 'assets/audio/machineGun_shot.mp3', ( buffer ) => { shotMG.setBuffer( buffer ) } );
+				audioLoader.load( 'assets/audio/sniper_shot.mp3', ( buffer ) => { shotSniper.setBuffer( buffer ) } );
+				audioLoader.load( 'assets/audio/reload.mp3', ( buffer ) => { reload.setBuffer( buffer ) } );
+				audioLoader.load( 'assets/audio/artillery-fire.mp3', ( buffer ) => { 
+					artillerySound.setBuffer( buffer );
+					
+					artillerySound.play();
+					artillerySound.stop();
+				 } );
+			
+
+			//background loop
+			
+
+			renderer = new THREE.WebGLRenderer( { antialias: true } );
+			
+			renderer.setPixelRatio( window.devicePixelRatio );
+			renderer.setSize( window.innerWidth, window.innerHeight );
+			renderer.gammaFactor - 2.2;
+			renderer.gammaOutput = true;
+			renderer.shadowMap.enabled = true;
+			document.body.appendChild( renderer.domElement );
+
+			window.addEventListener( 'resize', onWindowResize, false );
+
+		
+			const crosshairs = document.getElementById( 'crosshairs' );
+			const gameover = document.getElementById('gameover');
+			const vawe = document.getElementById('vawe');
+			world.entityManager = entityManager;
+			world.scene = scene;
+			world.camera = camera;
+
+			player = new Player();
+			player.head.setRenderComponent( camera, syncCamera );
+			player.camera = camera;
+			player.weapon.sounds.set( 'shot', shot );
+			player.weapon.sounds.set( 'shotMG', shotMG );
+			player.weapon.sounds.set( 'shotSniper', shotSniper );
+			player.weapon.sounds.set( 'reload', reload );
+			
+			joystick = new VirtualStick(options);
+			controls = new FirstPersonControls( player, joystick );
+			controls.lookSpeed = 2;
+		if(!isMobileDevice()){
+			pauseScreen.addEventListener(
+				"click",
+				() => {
+					paused = false;
+					unpauseEnemies();
+					animate();
+					controls.connect();
+				},
+				false
+			);
+			controls.addEventListener("startArtilery", () => {
+				initAirsupport("");
+        	});
+			controls.addEventListener("lock", () => {
+				pauseScreen.classList.add("hidden");
+        	});
+	    	controls.addEventListener("unlock", () => {
+				paused = true;
+				pauseEnemies();
+	      		if(!shopOpen)pauseScreen.classList.remove("hidden");
+	        });
+		}	
+		
+			playerRef = player;
+			crosshairs.classList.remove( 'hidden' );
+			player.name = "Player";
+			world.add( player );
+			let textureSnow = THREE.ImageUtils.loadTexture( 'assets/model/patchygrass_1.jpg' );
+			textureSnow.wrapS = THREE.RepeatWrapping; 
+			textureSnow.wrapT = THREE.RepeatWrapping;
+
+			// how many times to repeat in each direction; the default is (1,1),
+			textureSnow.repeat.set( 6, 6 );
+			const groundGeometry = new THREE.PlaneBufferGeometry( 350, 350 );
+			groundGeometry.rotateX( - Math.PI / 2 );			
+
+				const groundMaterial = new THREE.MeshPhongMaterial( { map: textureSnow} );
+				const groundMesh = new THREE.Mesh( groundGeometry, groundMaterial );
+				groundMesh.matrixAutoUpdate = false;
+				groundMesh.receiveShadow = true;
+				groundMesh.updateMatrix();
+				
+			const vertices = groundMesh.geometry.attributes.position.array;
+			const indices = groundMesh.geometry.index.array;
+
+			const geometry = new YUKA.MeshGeometry( vertices, indices );
+			const ground = new Ground( geometry );
+			ground.setRenderComponent( groundMesh, sync );
+			//ground.name = "ground";
+		  	scene.add( groundMesh );
+			world.add(ground);
+
+			addLevelHouses();
+			addMountains();
+			makeSnow();
+		
+		//	world.addGround(ground);
+				
+			
+			});
+		//	});
+		
+	}
+	let particleCount = isMobileDevice()?1200:5000;
+	let particles = null;
+	let pMaterial = null;
+	let particleSystem = null;
+	
+	function makeSnow(){
+		particles = new THREE.Geometry(),
+		pMaterial = new THREE.ParticleBasicMaterial({
+			color: 0xFFFFFF,
+			size: 3,
+			map: THREE.ImageUtils.loadTexture(
+				"assets/model/particle.png"
+			),
+			blending: THREE.AdditiveBlending,
+			transparent: true
+		});
+		for(let p = 0; p < particleCount; p++) {
+	
+			// create a particle with random
+			// position values, -250 -> 250
+			let pX = Math.random() * window.innerWidth - window.innerWidth/2;
+			let	pY = Math.random() * window.innerHeight - window.innerHeight/2;
+			let	pZ = Math.random() * 100;
+			let	particle = 
+					new THREE.Vector3(pX, pY, pZ);
+			// create a velocity vector
+			particle.velocity = new THREE.Vector3(
+				0,				// x
+				-Math.random(),	// y
+				-Math.random());				// z
+
+			// add it to the geometry
+			particles.vertices.push(particle);
+		}
+		particleSystem = new THREE.ParticleSystem(
+		particles,
+		pMaterial);
+		particleSystem.sortParticles = true;
+		// add it to the scene
+		scene.add(particleSystem);
+		animateSnow();
+
+	}
+
+	
+	function onIntroClick(e){
+		console.log("OnIntroClick");
+		if(isMobileDevice()){
+			document.getElementById("tutorial_mob").classList.add("hidden");
+		}else{
+			document.getElementById("tutorial_desktop").classList.add("hidden");
+		}
+		document.body.removeEventListener("click", onIntroClick);
+		document.getElementById('start_btn').classList.add("hidden");
+		loadingScreen.style.display = 'none';
+		vawe.classList.remove("hidden");
+		vawe.innerText = "VAWE 1";
+		if(paused){
+			paused = false;
+			controls.connect();
+			loadModels();
+
+		}
+	}
+	function onIntroTouch(e){
+		console.log("OnIntroTouch");
+		
+		document.getElementById("tutorial_mob").classList.add("hidden");
+		document.getElementById('start_btn').classList.add("hidden");
+		document.body.removeEventListener("touchend", onIntroTouch);
+		loadingScreen.style.display = 'none';
+		if(paused){
+			paused = false;
+			vawe.classList.remove("hidden");
+			vawe.innerText = "VAWE "+vaweCount;
+			controls.mobileController.rebind();
+			controls.connect();
+			loadModels();
+			
+		}
+	}
+	let weaponChanging = false;
+	function onKeyDown(event) {
+		if(player.weapon.isReloading||weaponChanging)return;
+		weaponChanging = true;
+		controls.resetZoom();
+	
+		scene.remove(weaponMesh);
+		loader.load( 'assets/model/weapons.glb', ( gltf ) => {
+		switch (event.keyCode) {
+			case 49:
+			weaponMesh = gltf.scene.getObjectByName( 'Scene' ).children[ 2];
+			weaponMesh.geometry.scale( 0.03, 0.03, 0.03);
+			weaponMesh.geometry.rotateX( Math.PI * 2 );
+			weaponMesh.geometry.rotateY( Math.PI * 1.5 );
+			weaponMesh.matrixAutoUpdate = false;
+			player.weapon.setRenderComponent( weaponMesh, sync );
+			player.weapon.isAutoWeapon = false;
+			player.weapon.type = 'garand';
+			controls.zoomFactor = 15;
+			controls.zoomed = false;
+			player.weapon.reloadTime = 1.5;
+			player.weapon.shotTime = 0.2;
+			if(player.weapon.roundsLeft>0)player.weapon.status = "ready";	
+			else if(player.weapon.ammo>0)	player.weapon.reload();
+			break;
+			case 50:
+			weaponMesh = gltf.scene.getObjectByName( 'Scene' ).children[ 0];
+			weaponMesh.geometry.scale( 0.03, 0.03, 0.03);
+			weaponMesh.geometry.rotateX( Math.PI * 2 );
+			weaponMesh.geometry.rotateY( Math.PI * 1.5 );
+			weaponMesh.matrixAutoUpdate = false;
+			player.weapon.setRenderComponent( weaponMesh, sync );
+			player.weapon.isAutoWeapon = true;
+			player.weapon.type = "MG";
+			player.weapon.reloadTime = 3;
+			player.weapon.shotTime = 0.1;
+			controls.zoomFactor = 10;
+			controls.zoomed = false;
+			
+			if(player.weapon.roundsMGLeft>0)player.weapon.status = "ready";	
+			else if(player.weapon.ammoMG>0)	player.weapon.reload();
+			break;
+			case 51:
+			weaponMesh = gltf.scene.getObjectByName( 'Scene' ).children[ 1];
+			weaponMesh.geometry.scale( 0.03, 0.03, 0.03);
+			weaponMesh.geometry.rotateX( Math.PI * 2 );
+			weaponMesh.geometry.rotateY( Math.PI * 1.5 );
+			weaponMesh.matrixAutoUpdate = false;
+			player.weapon.setRenderComponent( weaponMesh, sync );
+			player.weapon.isAutoWeapon = false;
+			player.weapon.type = 'sniper';
+			player.weapon.reloadTime = 3.5;
+			player.weapon.shotTime = 1.5;
+			controls.zoomFactor = 30;
+			
+			if(player.weapon.roundsSniperLeft>0)player.weapon.status = "ready";	
+			else if(player.weapon.ammoSniper>0)	player.weapon.reload();
+			break;
+		}
+		scene.add( weaponMesh );
+		weaponMesh.add( shot );
+		weaponMesh.add( reload );
+
+		mixer = new THREE.AnimationMixer( player.weapon );
+
+		buildMuzzleEffect( player.weapon, weaponMesh );
+		buildAnimations( player.weapon );
+		player.weapon.updateUI();
+		weaponChanging = false;
+		} );
+	}
+	function animateSnow(){
+		particleSystem.rotation.y -= 0.01;
+		particleSystem.rotation.x -= 0.005;
+		var pCount = particleCount;
+		while(pCount--) {
+			// get the particle
+			let particle = particles.vertices[pCount];
+			
+			// check if we need to reset
+			if(particle.y < -window.innerHeight/2) {
+				particle.y = window.innerHeight/2;
+				particle.velocity.y = 0;
+			}
+			
+			// update the velocity
+			particle.velocity.y -= Math.random() * .3;
+			
+			// and the position
+			particle.add(
+				particle.velocity);
+		}
+		
+		// flag to the particle system that we've
+		// changed its vertices. This is the
+		// dirty little secret.
+		particleSystem.geometry.__dirtyVertices = true;
+		
+	//	renderer.render(scene, camera);
+		
+		// set up the next call
+		window.setTimeout(animateSnow,1);
+	}
+	function getRandomInteger(min, max){
+		 min = Math.ceil(min);
+		 max = Math.floor(max);
+		 return Math.floor(Math.random()*(max-min+1)+min);
+	}
+	function getRandomFloat(min, max){
+		return (Math.random() * (max - min+0.1) + min).toFixed(2)
+	}
+	function addMountains(){
+		let mountainCount = 20;
+		let mergedMountains = null;
+		loader.load("assets/model/snowMountain.glb", gltf =>{
+			let mountainSnow = gltf.scene;
+		//mountains
+			for(let i = 0;i<mountainCount;i++){
+				let mountain = mountainSnow.clone();
+				mountain.traverse(object => {
+					if (object.isMesh) {
+						object.scale.set(getRandomFloat(1.0,1.5),getRandomFloat(1.0,1.5), getRandomFloat(1.0,1.5));
+						object.updateMatrixWorld(true);
+						object.material.transparent = true;
+						object.material.opacity = 1;
+						object.material.side = THREE.DoubleSide;
+						object.castShadow = false;
+						object.receiveShadow = false;
+					}
+				});
+					scene.add(mountain);
+					mountain.position.set(-130+(i*20),1,-170);
+					mountain.rotateY(Math.random()*360);
+				}
+			for(let j=0;j<10;j++){
+				let mountain2 = mountainSnow.clone();
+				mountain2.traverse(object => {
+					if (object.isMesh) {
+						object.scale.set(getRandomFloat(1.0,1.5),getRandomFloat(1.0,1.5), getRandomFloat(1.0,1.5));
+						object.updateMatrixWorld(true);
+						object.material.transparent = false;
+						object.material.opacity = 1;
+						object.material.side = THREE.DoubleSide;
+						object.castShadow = false;
+						object.receiveShadow = false;
+					}
+				});
+				scene.add(mountain2);
+				mountain2.position.set(130,1,-170+(j*20));
+				mountain2.rotateY(Math.random()*360);
+			}
+			for(let k=0;k<10;k++){
+				let mountain3 = mountainSnow.clone();
+				mountain3.traverse(object => {
+					if (object.isMesh) {
+						object.scale.set(getRandomFloat(1.0,1.5),getRandomFloat(1.0,1.5), getRandomFloat(1.0,1.5));
+						object.updateMatrixWorld(true);
+						object.material.transparent = false;
+						object.material.opacity = 1;
+						object.material.side = THREE.DoubleSide;
+						object.castShadow = false;
+						object.receiveShadow = false;
+					}
+				});
+				scene.add(mountain3);
+				mountain3.position.set(-130+(k*20),1,55);
+				mountain3.rotateY(Math.random()*360);
+			}
+			});
+
+	}
+	let levelDesignAreasZPos = [ [100,110], [70,80], [40,50], [1,10]];
+	let enemyPositionZ = [[118,123], [88,93], [58,63], [28,33]];
+	let roadPo = [0,90, 60, 10];
+	let housesPositions = [];
+
+	function addLevelHouses(){
+		let tree = null;
+		let treeCount = 150;
+		loader.load("assets/model/tree.glb", gltf =>{
+			tree = gltf.scene;
+			//let treeClone = tree.clone();
+			let geoms = [];
+			let material = tree.children[0].material;
+			 for(let i = 0;i<treeCount;i++){
+					
+					const geometry = tree.children[0].geometry.clone();
+					
+				//	let randomizerTrees = getRandomInteger(0,levelDesignAreasZPos.length-1);
+					//treeClone.position.set(getRandomInteger(-100,0), 0, getRandomInteger(-150, -50));
+					geometry.scale(0.04, 0.04, 0.04);
+					geometry.translate(getRandomInteger(-180,-110), 2, getRandomInteger(-180,30));
+					
+					//treeClone.scale.set(getRandomFloat(1.0, 1.5), getRandomFloat(1.0, 1.5), getRandomFloat(1.0, 1.5));
+					//treeClone.rotateX(getRandomInt(360));
+				
+					geoms.push(geometry);
+					
+			 }
+			 let bufGeometry = BufferGeometryUtils.mergeBufferGeometries(geoms, false);
+			 let mesh = new THREE.Mesh(bufGeometry, material)
+			 scene.add(mesh);
+		});
+		loader.load("assets/model/houses.glb", gltf =>{
+			let houses = gltf.scene;
+			let housesArray = [];
+			for(let l=0;l<houses.children.length;l++){
+				housesArray.push(houses.children[l])
+			}
+			 for(let i = 0;i<levelDesignAreasZPos.length;i++){
+				 	for(let j = 0;j<7;j++){
+						let houseRandomizer = getRandomInteger(1,5);
+						let house = housesArray[houseRandomizer].clone();
+						house.geometry.computeBoundingBox();
+						let bb = house.geometry.boundingBox;
+						let object3DWidthX  = bb.max.x - bb.min.x;
+						let object3DWidthZ = bb.max.z - bb.min.z;
+						scene.add(house);
+					//	house.position.set(getRandomInteger(-100, 0), 0, getRandomInteger(-120, -50));
+					
+						let housevertices = house.geometry.attributes.position.array;
+						let houseindices = house.geometry.index.array;
+						let geometry = new YUKA.MeshGeometry( housevertices, houseindices );
+						let houseClass = new House(geometry, house.position);
+						
+						houseClass.setRenderComponent(house, sync);
+						world.add(houseClass);
+						if(object3DWidthX>object3DWidthZ)
+						house.position.set(-(10+(j*object3DWidthZ)), 0, -getRandomInteger(levelDesignAreasZPos[i][0],levelDesignAreasZPos[i][1]));
+						else
+						house.position.set(-(10+(j*object3DWidthX)), 0, -getRandomInteger(levelDesignAreasZPos[i][0],levelDesignAreasZPos[i][1]));
+
+						housesPositions.push({posX:house.position.x,posZ:house.position.z, wX:object3DWidthX, wZ:object3DWidthZ});
+						//treeClone.rotateX(getRandomInt(360));
+						house.castShadow = true;
+						house.receiveShadow = true;
+					 }
+			 }
+			 addLevelProps();
+		});
+	
+	}
+	
+	function addLevelProps(){
+		loader.load("assets/model/props.glb", gltf =>{
+			let props = gltf.scene;
+			let propAmmount = 2;
+			let propsArray = [];
+			
+			for(let p=0;p<props.children.length;p++){
+				propsArray.push(props.children[p])
+			}
+			 for(let h = 0;h<housesPositions.length;h++){
+				 	for(let y = 0;y<propAmmount;y++){
+						let propsRandomizer = getRandomInteger(1,propsArray.length-1);
+						let prop = propsArray[propsRandomizer].clone();
+						
+						/*prop.geometry.computeBoundingBox();
+						let bb = prop.geometry.boundingBox;
+						let object3DWidthX  = bb.max.x - bb.min.x;
+						let object3DWidthZ = bb.max.z - bb.min.z;*/
+						
+						let houseParams = housesPositions[h];
+					//posX:house.position.x,posZ:house.position.z, wX:object3DWidthX, wZ:object3DWidthZ
+						if(y==0){
+								prop.position.set(houseParams.posX + houseParams.wX/1.5, 0, houseParams.posZ + houseParams.wZ/2);
+							}
+						else if(y==1)	{
+							prop.position.set(houseParams.posX + houseParams.wX/2, 0, houseParams.posZ + houseParams.wZ/1.5);
+
+						}
+						prop.castShadow = true;
+						prop.receiveShadow = true;
+						scene.add(prop);
+					 }
+			 }
+			
+		});
+	}
+	let enemiesArr = [];
+	function pauseEnemies(){
+		time.paused = true;
+		for(let i = 0;i<enemiesArr.length;i++){
+			enemiesArr[i].paused = true;
+			enemiesArr[i].pause();
+		}
+	}
+	function unpauseEnemies(){
+			time.paused = false;
+			time.pauseReleased = true;
+		for(let i = 0;i<world.enemies.length;i++){
+			enemiesArr[i].paused = false;
+			enemiesArr[i].unpause();
+		}
+	}
+	let enemiesMap = new Map();
+	let enemyAnimations = null;
+	function loadModels(){
+		loader.load("assets/model/GermanSoldierKar98.glb", gltf => {
+			const renderComponent = gltf.scene;
+			enemyAnimations = gltf.animations;
+			// for (let animation of gltf.animations) {
+			// 	animationsMap.set(animation.name, animation);
+      		//  }
+      		//renderComponent.animations = gltf.animations;
+      		renderComponent.matrixAutoUpdate = false;
+      		renderComponent.updateMatrix();
+      		renderComponent.traverse((object) => {
+				if (object.isMesh) {
+					object.updateMatrixWorld(true);
+					object.material.transparent = false;
+					object.material.opacity = 1;
+					object.material.side = THREE.DoubleSide;
+					object.castShadow = true;
+					object.receiveShadow = false;
+				}
+			});
+			enemiesMap.set("soldier1", renderComponent);
+			loader.load("assets/model/GermanSoldier.glb", gltf => {
+				const renderComponent = gltf.scene;
+				renderComponent.matrixAutoUpdate = false;
+				renderComponent.updateMatrix();
+				renderComponent.traverse((object) => {
+					if (object.isMesh) {
+						object.updateMatrixWorld(true);
+						object.material.transparent = false;
+						object.material.opacity = 1;
+						object.material.side = THREE.DoubleSide;
+						object.castShadow = true;
+						object.receiveShadow = false;
+					}
+				
+				});
+				enemiesMap.set("soldier2", renderComponent);
+				addEnemies();
+				animate();
+			});
+		});
+	}
+	function addEnemies(){
+		enemiesArr = [];
+		for(let k = 0;k<collectibles.length;k++){
+			scene.remove(collectibles[k]);
+		}
+		for (let j = 0; j < enemiesCount; j++) {
+			let randomizer = getRandomInt(2);
+			let str = randomizer === 0?"soldier1":"soldier2";
+			let enemy =  SceneUtils.cloneWithSkinning(
+        		enemiesMap.get(str)
+			  );
+			 enemy.animations = enemyAnimations;
+			 enemy.matrixAutoUpdate = false;
+				//enemy.animations = gltf.animations;
+
+				// enemy.traverse(object => {
+				// if (object.isMesh) {
+				// 	object.updateMatrixWorld(true);
+				// 	object.material.transparent = false;
+				// 	object.material.opacity = 1;
+				// 	object.material.side = THREE.DoubleSide;
+				// 	object.castShadow = true;
+				// 	object.receiveShadow = false;
+				// }
+				// });
+
+			
+			const enemyGeometry = new THREE.BoxGeometry(
+              1,
+              2.25,
+              1
+            );
+			enemyGeometry.translate(0, 1, 0);
+			
+            let enemyMaterial = new THREE.MeshBasicMaterial({
+              color: 0x008000
+			});
+			enemyMaterial.transparent = true;
+			enemyMaterial.opacity = 0;
+			enemyMaterial.alphaTest = 0;
+			const enemyMesh = new THREE.Mesh(enemyGeometry,enemyMaterial);
+			enemyMesh.updateMatrixWorld(true);
+			enemy.add(enemyMesh);
+			scene.add(enemy);
+            let mixer = new THREE.AnimationMixer(enemy);
+            let animations = new Map();
+            animations.set("IDLE", createAnimationAction(mixer, "RifleIdle"));
+            animations.set("RUN", createAnimationAction(mixer, "RifleRun"));
+            animations.set(
+              "ATTACK",
+              createAnimationAction(mixer, "RifleIdleAim")
+            );
+            animations.set(
+              "TOSS_GRANADE",
+              createAnimationAction(mixer, "TossGranade")
+            );
+						animations.set("DIE", createAnimationAction(mixer, "DieHeadshot"));
+						animations.set("HIT", createAnimationAction(mixer, "Hit"));
+						let enemyPositionRandomizer = getRandomInteger(1, enemyPositionZ.length-1);
+            const collectibleGeometry = new THREE.BoxBufferGeometry(
+              1,
+              1,
+              1
+            );
+            //collectibleGeometry.translate(0, 0.1, 0);
+            const collectibleMaterial = new THREE.MeshBasicMaterial({
+              color: 0x000000
+            });
+
+            const collectibleMesh = new THREE.Mesh(
+              collectibleGeometry,
+              collectibleMaterial
+            );
+            collectibleMesh.matrixAutoUpdate = false;
+            collectibleMesh.castShadow = false;
+						let positionZ = -getRandomInteger(enemyPositionZ[enemyPositionRandomizer][0], enemyPositionZ[enemyPositionRandomizer][1]);
+						const collectible = new Collectible();
+            collectible.setRenderComponent(collectibleMesh, sync);
+            collectible.spawn();
+
+			collectibles.push(collectibleMesh);
+			collectibleMesh.material.transparent = true;
+			collectibleMesh.material.opacity = 0;
+			collectibleMesh.material.alphaTest = 0;
+			world.add(collectible);
+			collectible.position.set(getRandomInt(65,70), 0, positionZ);
+      let enemyClass = new Enemy(mixer, animations, collectible, building, enemy, scene, playerRef, enemyMesh);
+			enemiesArr.push(enemyClass);
+
+			enemyClass.setRenderComponent(enemy, sync);
+			enemyClass.name = "Enemy"+j;
+			let pickupRandomizer = getRandomInt(6);
+			switch(pickupRandomizer){
+				case 1:
+					loader.load("assets/model/health.glb", gltf => {
+						let pickup = gltf.scene;
+						pickup.children[0].material.transparent = true;
+						pickup.children[0].material.opacity = 0;
+						pickup.updateMatrix();
+						enemy.add(pickup);
+						enemyClass.pickup = pickup;
+
+					});
+					break;
+				case 2:
+				loader.load("assets/model/ammo_box.glb", gltf => {
+						let pickup = gltf.scene;
+						pickup.children[0].children[0].material.transparent = true;
+						pickup.children[0].children[0].material.opacity = 0;
+						pickup.updateMatrix();
+						enemy.add(pickup);
+						enemyClass.pickup = pickup;
+					});
+					break;
+				default:
+					enemyClass.pickup = null;
+					break;
+			}
+			
+			//getRandomInteger(levelDesignAreasZPos[randomizerHouses][0],levelDesignAreasZPos[randomizerHouses][1]
+			enemyClass.position.set(getRandomInteger(-150,-180), 0, positionZ);
+		
+			world.add(enemyClass);
+			enemyClass.world = world;
+		//	entityManager.add(enemyClass);
+			addingEnemies = false;
+			paused = false;
+			if(!initialEnemiesAdded){
+				initialEnemiesAdded = true;
+			}else 
+				setTimeout(function(){vawe.classList.add("hidden")}, 2000);
+      
+		}
+		
+	}
+	function endGame(){
+		enemiesCount = 7;
+		controls.mobileController.unbind();
+		airSupportBullets = 1;
+		vaweCount = 0;
+		vawe.innerText = "VAWE 1";
+		scene.remove(weaponMesh);
+		player.weapon.restart();
+		loader.load( 'assets/model/weapons.glb', ( gltf ) => {
+			weaponMesh = gltf.scene.getObjectByName( 'Scene' ).children[ 2];
+			weaponMesh.geometry.scale( 0.03, 0.03, 0.03);
+			weaponMesh.geometry.rotateX( Math.PI * 2 );
+			weaponMesh.geometry.rotateY( Math.PI * 1.5 );
+			weaponMesh.matrixAutoUpdate = false;
+			player.weapon.setRenderComponent( weaponMesh, sync );
+			player.weapon.isAutoWeapon = false;
+			player.weapon.type = 'garand';
+			player.weapon.reloadTime = 1.5;
+			player.weapon.shotTime = 0.2;
+			controls.resetZoom();
+			controls.zoomFactor = 15;
+			if(player.weapon.roundsLeft)player.weapon.status = "ready";	
+			else if(player.weapon.ammo>0)	player.weapon.reload();
+		});
+	
+		
+		for(let i = 0;i<enemiesArr.length;i++){
+			
+			enemiesArr[i].died = true;
+      	enemiesArr[i].scene.remove(enemiesArr[i].goal);
+      	enemiesArr[i].enemy.remove(enemiesArr[i].enemy.children[3]);
+			world.removeEnemy(enemiesArr[i]);
+       
+		}
+		setTimeout(function(){
+			if(!isMobileDevice()){
+			controls.disconnect();	
+			document.getElementById("tutorial_desktop").classList.remove("hidden");
+			document.body.addEventListener("touchend", onIntroTouch);
+			document.body.addEventListener("click", onIntroClick);
+		}else{
+			document.getElementById("tutorial_mob").classList.remove("hidden");
+			document.body.addEventListener("touchend", onIntroTouch);
+			controls.dispatchEvent({ type: "unlock" });
+			controls.disconnect();
+		}	
+		gameover.classList.add( 'hidden' );
+		document.getElementById("healthLeft").innerText = '100';
+		
+		document.getElementById('start_btn').classList.remove("hidden");
+		scene.add( weaponMesh );
+		weaponMesh.add( shot );
+		weaponMesh.add( reload );
+
+		mixer = new THREE.AnimationMixer( player.weapon );
+
+		buildMuzzleEffect( player.weapon, weaponMesh );
+		buildAnimations( player.weapon );
+		player.weapon.updateUI();
+		}, 2000);
+	}
+	function getRandomInt(max) {
+		return Math.floor(Math.random() * Math.floor(max));
+	}
+	function createAnimationAction( mixer, clip ) {
+
+		let action = mixer.clipAction( clip );
+		action.play();
+		if(clip == "DieHeadshot"||clip == "Hit"){
+			action.setLoop( THREE.LoopOnce );
+			action.clampWhenFinished = true
+			action.enable = true
+			action.noLoop = true
+		}
+		action.enabled = false;
+		let animationSpeedRandomizer = getRandomInt(4);
+		
+		action.timeScale =1;
+		return action;
+	}
+	function onWindowResize() {
+		let dec = isMobileDevice()? 0.6:1;
+		let aspect = (window.innerWidth*dec)/(window.innerHeight*dec);
+	
+		camera.aspect =aspect;
+		
+		camera.updateProjectionMatrix();
+		renderer.setSize( window.innerWidth * dec, window.innerHeight * dec);
+		renderer.domElement.style.width = renderer.domElement.style.height = "100%";
+		//todo: arrange ui layout
+		if(window.innerWidth>window.innerHeight){
+			document.getElementById('shootBtn').style.width  = document.getElementById('shootBtn').style.height = "15vw";
+		}else{
+			document.getElementById('shootBtn').style.width  = document.getElementById('shootBtn').style.height = "25vw";
+
+		}
+	}
+
+
+	function isMobileDevice() {
+		return (
+			typeof window.orientation !== "undefined" ||
+			navigator.userAgent.indexOf("IEMobile") !== -1
+		);
+	}
+	let airsupportInited = false;
+	function initAirsupport(e){
+		if(airsupportInited || airSupportBullets<=0)return;
+		airSupportBullets--;
+		artilleryTxt.innerText = ''+airSupportBullets;
+		airsupportInited = true;
+		let delay = 100;
+		let coords = {
+            x: building.position.x,
+            y: building.position.y,
+            z: building.position.z,
+            scale: 1,
+            rotationX: 0,
+            rotationY: 0,
+            rotationZ: 0
+          };
+          let tween = new TWEEN.Tween(coords)
+            .to(
+              {
+                x: 0,
+                y: 15,
+                z: 0,
+                scale: 10,
+                rotationX: THREE.Math.degToRad(90),
+                rotationY: 0,
+                rotationZ: THREE.Math.degToRad(360)
+              },
+              10000
+			)
+			.on("complete", ()=>{airsupportInited = false;})
+            .on(
+              "update",
+              ({ x, y, z, scale, rotationX, rotationY, rotationZ }) => {
+				delay --;
+				if(delay==0){
+					world.addExplosion();
+
+					artillerySound.stop();
+					artillerySound.play();
+			
+					delay = 100;
+				}
+				
+              }
+            )
+            .start();
+
+	}
+	function changeWeapon(e){
+		if(player.weapon.isReloading)return;
+		scene.remove(weaponMesh);
+		loader.load( 'assets/model/weapons.glb', ( gltf ) => {
+		switch(e.target.id){
+			case 'mgBtn':
+			weaponMesh = gltf.scene.getObjectByName( 'Scene' ).children[ 0];
+			weaponMesh.geometry.scale( 0.03, 0.03, 0.03);
+			weaponMesh.geometry.rotateX( Math.PI * 2 );
+			weaponMesh.geometry.rotateY( Math.PI * 1.5 );
+			weaponMesh.matrixAutoUpdate = false;
+			player.weapon.setRenderComponent( weaponMesh, sync );
+			player.weapon.isAutoWeapon = true;
+			player.weapon.type = "MG";
+			player.weapon.reloadTime = 3;
+			player.weapon.shotTime = 0.1;
+			controls.resetZoom();
+			controls.zoomFactor = 10;
+			if(player.weapon.roundsMGLeft>0)player.weapon.status = "ready";	
+			else if(player.weapon.ammoMG>0)	player.weapon.reload();
+			break;
+			case 'sniperBtn':
+			weaponMesh = gltf.scene.getObjectByName( 'Scene' ).children[ 1];
+			weaponMesh.geometry.scale( 0.03, 0.03, 0.03);
+			weaponMesh.geometry.rotateX( Math.PI * 2 );
+			weaponMesh.geometry.rotateY( Math.PI * 1.5 );
+			weaponMesh.matrixAutoUpdate = false;
+			player.weapon.setRenderComponent( weaponMesh, sync );
+			player.weapon.isAutoWeapon = false;
+			player.weapon.type = 'sniper';
+			player.weapon.reloadTime = 3.5;
+			player.weapon.shotTime = 1.5;
+			controls.resetZoom();
+			controls.zoomFactor = 30;
+			if(player.weapon.roundsSniperLeft>0)player.weapon.status = "ready";	
+			else if(player.weapon.ammoSniper>0)	player.weapon.reload();
+			break;
+			case 'garandBtn':
+			weaponMesh = gltf.scene.getObjectByName( 'Scene' ).children[ 2];
+			weaponMesh.geometry.scale( 0.03, 0.03, 0.03);
+			weaponMesh.geometry.rotateX( Math.PI * 2 );
+			weaponMesh.geometry.rotateY( Math.PI * 1.5 );
+			weaponMesh.matrixAutoUpdate = false;
+			player.weapon.setRenderComponent( weaponMesh, sync );
+			player.weapon.isAutoWeapon = false;
+			player.weapon.type = 'garand';
+			player.weapon.reloadTime = 1.5;
+			player.weapon.shotTime = 0.2;
+			controls.resetZoom();
+			controls.zoomFactor = 15;
+			if(player.weapon.roundsLeft>0)player.weapon.status = "ready";	
+			else if(player.weapon.ammo>0)	player.weapon.reload();
+			break;
+		}
+	
+		scene.add( weaponMesh );
+		weaponMesh.add( shot );
+		weaponMesh.add( reload );
+
+		mixer = new THREE.AnimationMixer( player.weapon );
+
+		buildMuzzleEffect( player.weapon, weaponMesh );
+		buildAnimations( player.weapon );
+		
+		player.weapon.updateUI();
+		} );
+	}
+	let initialEnemiesAdded = false;
+	let vaweCount = 1;
+	function animate() {
+		if(paused){
+			let deltaToApply = time.update().getDelta();
+			entityManager.update(deltaToApply);
+			return;
+		}
+		if(parseInt(document.getElementById("healthLeft").innerText)<0){
+			gameover.classList.remove( 'hidden' );
+			paused = true;
+			endGame();
+			return;
+		}
+		else if(world.enemies.length===0&&addingEnemies===false && initialEnemiesAdded&&!shopOpen){
+				coins += enemiesCount * 5;
+				shopOpen = true;
+				document.exitPointerLock();
+				showItemsScreen();
+				
+				startShopCountdown();
+				//addingEnemies = true;
+				//if(enemiesCount<12)enemiesCount++;
+				
+				//vaweCount+=1;
+				//addEnemies();
+				//vawe.classList.remove("hidden");
+				//vawe.innerText = "VAWE "+vaweCount;
+				
+		}
+	
+		requestAnimationFrame( animate );
+		const delta = time.update().getDelta();
+		controls.update( delta );
+		entityManager.update( delta );
+		if ( mixer ) mixer.update( delta );
+		renderer.render( scene, camera );
+
+	}
+	let shopOpen = false;
+	function closeItemsScreen(){
+		
+		controls.connect();
+		addingEnemies = true;
+		if(enemiesCount<30)enemiesCount++;
+		vaweCount+=1;
+		addEnemies();
+		vawe.classList.remove("hidden");
+		vawe.innerText = "VAWE "+vaweCount;
+		shopOpen = false;
+		shopContainer.style.display = "none";
+	}
+	let countdownNo = 11; 
+	function startShopCountdown(){
+		countdownNo--;
+		vawe.classList.remove("hidden");
+		vawe.innerText = "SHOP CLOSING IN\n"+countdownNo;
+		if(countdownNo==0){
+			closeItemsScreen();
+			countdownNo = 11;
+		}else{
+			window.setTimeout(startShopCountdown,1000);		
+		}
+	}
+	function showItemsScreen(){
+		
+		shopContainer.style.display = "block";
+		coinsShop.innerText = ''+coins;
+		controls.disconnect();
+		// const pauseScreen = document.getElementById("pause");
+		// const mgBtnShop = document.getElementById("mgBtnShop");
+		// const sniperBtnShop = document.getElementById("sniperBtnShop");
+		// const garandBtnShop = document.getElementById("garandBtnShop");
+		// const artilleryBtnShop = document.getElementById("artilleryBtnShop");
+		// const healthBtnShop = document.getElementById("healthBtnShop");
+		mgBtnShop.addEventListener("click", function(){buyItem('mgBtnShop')});
+		mgBtnShop.addEventListener("touchstart",buyItemMob);
+		mgTotal.innerText =(player.weapon.roundsMGLeft+ player.weapon.ammoMG)+"/"+player.weapon.maxAmmoMG;
+		sniperBtnShop.addEventListener("click", function(){buyItem('sniperBtnShop')});
+		sniperBtnShop.addEventListener("touchstart", buyItemMob);
+		sniperTotal.innerText = (player.weapon.roundsSniperLeft+player.weapon.ammoSniper)+"/"+player.weapon.maxAmmoSniper;
+		garandBtnShop.addEventListener("click", function(){buyItem('garandBtnShop')});
+		garandBtnShop.addEventListener("touchstart", buyItemMob);
+		garandTotal.innerText = (player.weapon.roundsLeft+player.weapon.ammo)+"/"+player.weapon.maxAmmo;
+		artilleryBtnShop.addEventListener("click", function(){buyItem('artilleryBtnShop')});
+		artilleryBtnShop.addEventListener("touchstart", buyItemMob);
+		artilleryTotal.innerText = airSupportBullets+"/10";
+		healthBtnShop.addEventListener("click", function(){buyItem('healthBtnShop')});
+		healthBtnShop.addEventListener("touchstart", buyItemMob);
+		healthTotal.innerText = document.getElementById("healthLeft").innerText+"/100";
+	}
+	function buyItemMob(e){
+		console.log("buyItemMobtype", e.target.id);
+		switch(e.target.id){
+			case "healthImg":
+			if(parseInt(document.getElementById("healthLeft").innerHTML)>=100 || coins<10) return;
+			else {
+				coins-=10;
+				coinsShop.innerText = ''+coins;
+				healthTotal.innerText = ''+100;
+				document.getElementById("healthLeft").innerHTML =''+100;
+			}
+			break;
+			case "artilleryImg":
+			if(airSupportBullets>=10|| coins<50) return;
+			else {
+				airSupportBullets++;
+				coins-=50;
+				coinsShop.innerText = ''+coins;
+				
+			}
+			artilleryTotal.innerText =''+airSupportBullets;
+			artilleryTxt.innerText = ''+airSupportBullets;
+			break;
+			case "mgImg":
+			if(player.weapon.ammoMG==player.weapon.maxAmmoMG|| coins<50) return;
+			else {
+				let diff = player.weapon.roundsMGPerClip- player.weapon.roundsMGLeft ;
+				player.weapon.roundsMGLeft = player.weapon.roundsMGPerClip;
+				player.weapon.ammoMG+=(50-diff);
+				coins-=50;
+				coinsShop.innerText = ''+coins;
+			}
+			if(player.weapon.ammoMG>player.weapon.maxAmmoMG)player.weapon.ammoMG = player.weapon.maxAmmoMG;
+			mgTotal.innerText =(player.weapon.roundsMGLeft+ player.weapon.ammoMG)+"/"+player.weapon.maxAmmoMG;
+			break;
+			case "sniperImg":
+			if(player.weapon.ammoSniper==player.weapon.maxAmmoSniper || coins<75) return;
+			else {
+				let diff = player.weapon.roundsSniperPerClip- player.weapon.roundsSniperLeft ;
+				player.weapon.roundsSniperLeft = player.weapon.roundsSniperPerClip;
+				player.weapon.ammoSniper+=(5-diff);
+				coins-=75;
+				coinsShop.innerText = ''+coins;
+			}
+			if(player.weapon.ammoSniper>player.weapon.maxAmmoSniper)player.weapon.ammoSniper = player.weapon.maxAmmoSniper;
+			sniperTotal.innerText =(player.weapon.roundsSniperLeft+player.weapon.ammoSniper)+"/"+player.weapon.maxAmmoSniper;
+			break;
+			case "garandImg":
+			if(player.weapon.ammo==player.weapon.maxAmmo|| coins<25) return;
+			else {
+				let diff = player.weapon.roundsPerClip- player.weapon.roundsLeft ;
+				player.weapon.roundsLeft = player.weapon.roundsPerClip;
+				player.weapon.ammo+=(12-diff);
+				coins-=25;
+				coinsShop.innerText = ''+coins;
+			}
+			if(player.weapon.ammo>player.weapon.maxAmmo)player.weapon.ammo = player.weapon.maxAmmo;
+			garandTotal.innerText =(player.weapon.roundsLeft+player.weapon.ammo)+"/"+player.weapon.maxAmmo;
+			break;
+		}
+	}
+	function buyItem(type){
+		console.log("type");
+		switch(type){
+			case "healthBtnShop":
+			if(parseInt(document.getElementById("healthLeft").innerHTML)>=100 || coins<10) return;
+			else {
+				coins-=10;
+				coinsShop.innerText = ''+coins;
+				healthTotal.innerText = ''+100;
+				document.getElementById("healthLeft").innerHTML =''+100;
+			}
+			break;
+			case "artilleryBtnShop":
+			if(airSupportBullets>=10|| coins<50) return;
+			else {
+				airSupportBullets++;
+				coins-=50;
+				coinsShop.innerText = ''+coins;
+				
+			}
+			artilleryTotal.innerText =''+airSupportBullets;
+			artilleryTxt.innerText = ''+airSupportBullets;
+			break;
+			case "mgBtnShop":
+			if(player.weapon.ammoMG==player.weapon.maxAmmoMG|| coins<50) return;
+			else {
+				let diff = player.weapon.roundsMGPerClip- player.weapon.roundsMGLeft ;
+				player.weapon.roundsMGLeft = player.weapon.roundsMGPerClip;
+				player.weapon.ammoMG+=(50-diff);
+				coins-=50;
+				coinsShop.innerText = ''+coins;
+			}
+			if(player.weapon.ammoMG>player.weapon.maxAmmoMG)player.weapon.ammoMG = player.weapon.maxAmmoMG;
+			mgTotal.innerText =(player.weapon.roundsMGLeft+ player.weapon.ammoMG)+"/"+player.weapon.maxAmmoMG;
+			break;
+			case "sniperBtnShop":
+			if(player.weapon.ammoSniper==player.weapon.maxAmmoSniper || coins<75) return;
+			else {
+				let diff = player.weapon.roundsSniperPerClip- player.weapon.roundsSniperLeft ;
+				player.weapon.roundsSniperLeft = player.weapon.roundsSniperPerClip;
+				player.weapon.ammoSniper+=(5-diff);
+				coins-=75;
+				coinsShop.innerText = ''+coins;
+			}
+			if(player.weapon.ammoSniper>player.weapon.maxAmmoSniper)player.weapon.ammoSniper = player.weapon.maxAmmoSniper;
+			sniperTotal.innerText =(player.weapon.roundsSniperLeft+player.weapon.ammoSniper)+"/"+player.weapon.maxAmmoSniper;
+			break;
+			case "garandBtnShop":
+			if(player.weapon.ammo==player.weapon.maxAmmo|| coins<25) return;
+			else {
+				let diff = player.weapon.roundsPerClip- player.weapon.roundsLeft ;
+				player.weapon.roundsLeft = player.weapon.roundsPerClip;
+				player.weapon.ammo+=(12-diff);
+				coins-=25;
+				coinsShop.innerText = ''+coins;
+			}
+			if(player.weapon.ammo>player.weapon.maxAmmo)player.weapon.ammo = player.weapon.maxAmmo;
+			garandTotal.innerText =(player.weapon.roundsLeft+player.weapon.ammo)+"/"+player.weapon.maxAmmo;
+			break;
+		}
+	}
+	function sync( entity, renderComponent ) {
+
+		renderComponent.matrix.copy( entity.worldMatrix );
+
+	}
+
+	function syncCamera( entity, renderComponent ) {
+
+		renderComponent.matrixWorld.copy( entity.worldMatrix );
+
+	}
+	
+	function buildMuzzleEffect( weapon, weaponMesh ) {
+
+		const loader = new THREE.TextureLoader();
+		const texture = loader.load( 'assets/model/muzzle.png' );
+
+		const material = new THREE.SpriteMaterial( { map: texture } );
+		const sprite = new THREE.Sprite( material );
+
+		sprite.position.set( 0, 0.13, - 0.8 );
+		sprite.scale.set( 0.3, 0.3, 0.3 );
+		sprite.visible = false;
+
+		weaponMesh.add( sprite );
+		weapon.muzzleSprite = sprite;
+
+	}
+	
+	
+	function buildAnimations( weapon ) {
+
+		// manually create some keyframes for testing
+
+		let positionKeyframes, rotationKeyframes;
+		let q0, q1, q2;
+
+		// shot
+
+		positionKeyframes = new THREE.VectorKeyframeTrack( '.position', [ 0, 0.05, 0.15, 0.3 ], [
+			0.3, - 0.3, - 1,
+			0.3, - 0.2, - 0.7,
+			0.3, - 0.305, - 1,
+		 	0.3, - 0.3, - 1 ]
+		);
+
+		q0 = new THREE.Quaternion();
+		q1 = new THREE.Quaternion().setFromAxisAngle( new THREE.Vector3( 1, 0, 0 ), 0.2 );
+		q2 = new THREE.Quaternion().setFromAxisAngle( new THREE.Vector3( 1, 0, 0 ), - 0.02 );
+
+		rotationKeyframes = new THREE.QuaternionKeyframeTrack( '.rotation', [ 0, 0.05, 0.15, 0.3 ], [
+			q0.x, q0.y, q0.z, q0.w,
+			q1.x, q1.y, q1.z, q1.w,
+			q2.x, q2.y, q2.z, q2.w,
+			q0.x, q0.y, q0.z, q0.w ]
+		);
+
+		const shotClip = new THREE.AnimationClip( 'Shot', weapon.shotTime, [ positionKeyframes, rotationKeyframes ] );
+		const shotAction = mixer.clipAction( shotClip );
+		shotAction.loop = THREE.LoopOnce;
+
+		weapon.animations.set( 'shot', shotAction );
+
+		// reload
+
+		positionKeyframes = new THREE.VectorKeyframeTrack( '.position', [ 0, 0.2, 1.3, 1.5 ], [
+			0.3, - 0.3, - 1,
+			0.3, - 0.6, - 1,
+			0.3, - 0.6, - 1,
+			0.3, - 0.3, - 1 ]
+		);
+
+		q1 = new THREE.Quaternion().setFromAxisAngle( new THREE.Vector3( 1, 0, 0 ), - 0.4 );
+
+		rotationKeyframes = new THREE.QuaternionKeyframeTrack( '.rotation', [ 0, 0.2, 1.3, 1.5 ], [
+			q0.x, q0.y, q0.z, q0.w,
+			q1.x, q1.y, q1.z, q1.w,
+			q1.x, q1.y, q1.z, q1.w,
+			q0.x, q0.y, q0.z, q0.w ]
+		);
+
+		const reloadClip = new THREE.AnimationClip( 'Shot', weapon.reloadTime, [ positionKeyframes, rotationKeyframes ] );
+		const reloadAction = mixer.clipAction( reloadClip );
+		reloadAction.loop = THREE.LoopOnce;
+
+		weapon.animations.set( 'reload', reloadAction );
+
+
+	}
+	function toggleFullScreen(elem) {
+    // ## The below if statement seems to work better ## if ((document.fullScreenElement && document.fullScreenElement !== null) || (document.msfullscreenElement && document.msfullscreenElement !== null) || (!document.mozFullScreen && !document.webkitIsFullScreen)) {
+    if ((document.fullScreenElement !== undefined && document.fullScreenElement === null) || (document.msFullscreenElement !== undefined && document.msFullscreenElement === null) || (document.mozFullScreen !== undefined && !document.mozFullScreen) || (document.webkitIsFullScreen !== undefined && !document.webkitIsFullScreen)) {
+        if (elem.requestFullScreen) {
+            elem.requestFullScreen();
+        } else if (elem.mozRequestFullScreen) {
+            elem.mozRequestFullScreen();
+        } else if (elem.webkitRequestFullScreen) {
+            elem.webkitRequestFullScreen(Element.ALLOW_KEYBOARD_INPUT);
+        } else if (elem.msRequestfullscreen) {
+            elem.msRequestfullscreen();
+        }
+    } else {
+        if (document.cancelFullScreen) {
+            document.cancelFullScreen();
+        } else if (document.mozCancelFullScreen) {
+            document.mozCancelFullScreen();
+        } else if (document.webkitCancelFullScreen) {
+            document.webkitCancelFullScreen();
+        } else if (document.msExitFullscreen) {
+            document.msExitFullscreen();
+        }
+    }
+}
+	function onTransitionEnd( event ) {
+		
+		//event.target.remove();
+		removed = true;
+	//	toggleFullScreen(document.body) ;
+		if(!isMobileDevice())
+		document.body.addEventListener('click', onIntroClick, false);
+		else
+		document.body.addEventListener('touchend', onIntroTouch, false);
+	}
+
+	</script>
+
+</body>
+</html>
